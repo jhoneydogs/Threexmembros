@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threex Digital - Área de Membros V4</title>
+    <!-- Incluindo Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Definindo a fonte Inter, padrão em projetos modernos */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Preto sólido como base */
+            color: #f3f4f6;
+            /* GRADIENTE INSPIRADO EM RAMA: Profundo, com toques de cor neon sutil */
+            background: linear-gradient(145deg, #0d0d0d 0%, #0a011a 30%, #000000 60%, #0d0d0d 100%);
+            min-height: 100vh;
+        }
+
+        /* Efeito de "Data Grid" sutil no fundo para o tema tech */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(-90deg, #1a1a1a 1px, transparent 1px),
+                        linear-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .link-card {
+            transition: all 0.4s ease;
+            /* ESTILO DE CARD: Gradiente sutil e sombra mais forte */
+            background: linear-gradient(135deg, #181818, #0e0e0e); 
+            box-shadow: 0 4px 30px rgba(255, 220, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Borda bem sutil */
+        }
+        .link-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            /* Glow mais intenso e amarelo no hover */
+            box-shadow: 0 16px 50px rgba(255, 220, 0, 0.6); 
+            border-color: #facc15;
+            background-color: #1f1f1f;
+        }
+        .category-header {
+            /* Linha amarela mais espessa e marcante */
+            border-left: 8px solid #facc15; 
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        .icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        /* Estilos da Modal (Janela Pop-up) */
+        .modal {
+            display: none; /* Escondida por padrão */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #181818, #0a0a0a);
+            border: 2px solid #facc15;
+            box-shadow: 0 10px 40px rgba(255, 220, 0, 0.7);
+            /* Estilo Glassmorphism sutil para o fundo */
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+
+        /* Estilos de Preço */
+        .price-up { color: #10b981; } /* Green-500 */
+        .price-down { color: #ef4444; } /* Red-500 */
+        .price-stable { color: #facc15; } /* Yellow-500 */
+
+        /* Estilo para o botão flutuante (Assistente de Mercado) */
+        #market-assistant-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #market-assistant-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 220, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho (Header) Fixo -->
+    <header class="bg-black/90 backdrop-blur-sm text-white p-4 shadow-2xl sticky top-0 z-10 border-b-2 border-yellow-500/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- NOVO LOGO/Nome Principal no Header -->
+            <div class="flex items-center space-x-3">
+                
+                <!-- NOVO ÍCONE SVG (Mais clean e moderno) -->
+                <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-yellow-500">
+                    <!-- Fundo amarelo sutil, como uma sombra de brilho -->
+                    <rect x="4" y="4" width="40" height="40" rx="8" fill="currentColor" fill-opacity="0.15"/>
+                    <!-- Borda principal do loop/bloco -->
+                    <path d="M12 12V36M36 12V36M12 12H36M12 36H36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Conexão ou ponto central (representando o "X" de Threex ou a liquidez) -->
+                    <circle cx="24" cy="24" r="5" fill="currentColor"/>
+                    <!-- Efeito de brilho no centro -->
+                    <circle cx="24" cy="24" r="2" fill="white"/>
+                </svg>
+
+
+                <!-- Texto da Logo -->
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white ml-2">
+                    Threex <span class="text-yellow-500">Digital</span>
+                </h1>
+            </div>
+            
+            <nav>
+                <div class="flex items-center space-x-4">
+                    <!-- BOTÃO DE COMPRA/SWAP NO CANTO -->
+                    <a href="https://threex.digital/" target="_blank" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-4 rounded-lg text-sm transition duration-300 transform hover:scale-105 shadow-xl shadow-yellow-500/30">
+                        Comprar BTC / SWAP
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <section class="mb-16">
+            <!-- Título Principal Atualizado - Fonte mais ousada -->
+            <h2 class="text-5xl md:text-7xl font-black mb-4 pt-10 text-white leading-tight">
+                <span class="text-yellow-500">Threex:</span> Área de Membros V4
+            </h2>
+            <p class="text-xl text-gray-300/80 mb-8 max-w-3xl">
+                Acesso exclusivo e monitoramento em tempo real para suas operações de liquidez automatizada.
+            </p>
+            
+            <!-- Botão de Ação Primária -->
+            <a href="https://threexdigital.bolt.host/" target="_blank" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-extrabold py-4 px-12 rounded-xl text-lg transition duration-300 transform hover:scale-105 shadow-2xl shadow-yellow-500/50 uppercase tracking-widest">
+                🚀 AMBIENTE PRINCIPAL (POOL)
+            </a>
+        </section>
+
+        <!-- Barra de Busca -->
+        <div class="mb-12">
+            <input type="text" id="search-input" placeholder="🔍 Buscar ferramenta, dado ou plataforma..."
+                   class="w-full p-4 bg-gray-900/80 border-2 border-yellow-500/30 focus:border-yellow-500 rounded-xl text-lg text-white placeholder-gray-500 focus:outline-none transition duration-300 shadow-xl focus:shadow-yellow-500/30">
+        </div>
+
+        <!-- Links e Seções -->
+        <div id="links-container" class="space-y-16">
+            <!-- Os links serão renderizados aqui pelo JavaScript -->
+        </div>
+
+        <!-- Mensagem de Sem Resultados (Escondida por padrão) -->
+        <div id="no-results" class="hidden text-center py-16">
+            <p class="text-2xl text-gray-500 font-semibold">
+                Nenhum link encontrado para sua busca. Tente um termo diferente.
+            </p>
+        </div>
+    </main>
+
+    <!-- Botão Flutuante (Assistente de Mercado) -->
+    <button id="market-assistant-button" 
+            class="p-4 bg-yellow-500 text-gray-900 rounded-full shadow-2xl font-bold flex items-center space-x-2">
+        <!-- Ícone SVG de Gráfico (Chart) -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-area-chart"><path d="M3 3v18h18"/><path d="M7 12v5h4V8h5v9h4"/></svg>
+        <span class="hidden sm:inline">Mercado Live</span>
+    </button>
+
+    <!-- Modal de Acompanhamento de Mercado -->
+    <div id="market-modal" class="modal">
+        <div class="modal-content relative mx-auto my-16 w-11/12 max-w-xl p-8 rounded-2xl animate-fade-in">
+            
+            <!-- Título e Botão de Fechar -->
+            <div class="flex justify-between items-center mb-6 border-b pb-4 border-gray-700">
+                <h2 class="text-3xl font-extrabold text-white flex items-center">
+                    <span class="text-yellow-500 mr-3">|</span> Acompanhamento de Mercado
+                </h2>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-yellow-500 text-3xl font-light leading-none transition-colors">&times;</button>
+            </div>
+            
+            <p class="text-gray-400 mb-6">Cotações simuladas em BRL, atualizadas a cada 5 segundos.</p>
+
+            <!-- Grid de Preços em Tempo Real -->
+            <div id="market-data-grid" class="space-y-4">
+                <!-- Dados do mercado serão injetados aqui -->
+                <div class="text-center py-6 text-gray-500">Carregando dados...</div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-800 text-center">
+                <a href="https://www.dextools.io/" target="_blank" class="text-yellow-500 hover:text-yellow-400 text-sm font-semibold transition-colors">
+                    Ver ferramentas de monitoramento DEXTools →
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script para Carregar, Renderizar, Filtrar os Dados e a Modal -->
+    <script>
+        // Dados extraídos do PDF, organizados por categoria
+        const rawLinks = [
+            {
+                category: "Ferramentas Operacionais e Logística",
+                icon: "⚙️",
+                links: [
+                    {
+                        title: "Painel Financeiro Threex",
+                        link: "https://threex.digital/financeiro/login.php",
+                        description: "Acesse o painel financeiro da contabilidade Threex Digital. É usado para gerenciar lançamentos, saldo e controle contábil.",
+                        badge: "LOGIN INTERNO"
+                    },
+                    {
+                        title: "Coletor ARB (Uniswap Fees)",
+                        link: "https://threex.digital/arb/coletor.html",
+                        description: "Ferramenta para coletar tarifas acumuladas nas pools da Uniswap. Use quando os valores ficarem 'travados' ou 'sumirem' temporariamente.",
+                        badge: "FERRAMENTA PRÓPRIA"
+                    },
+                    {
+                        title: "Bridge Relay Link",
+                        link: "https://relay.link/bridge",
+                        description: "Serviço de ponte (bridge) para transferir tokens entre redes e adicionar gás (gas fees) quando necessário. Essencial para manter as operações ativas.",
+                        badge: "LOGÍSTICA"
+                    },
+                    {
+                        title: "Swap Threex Digital",
+                        link: "https://swapthreex.bolt.host/",
+                        description: "Ferramenta própria da Threex Digital para realizar trocas rápidas entre BTC e Dólar de forma prática e segura.",
+                        badge: "UTILIDADE"
+                    }
+                ]
+            },
+            {
+                category: "Monitoramento e Dados em Tempo Real",
+                icon: "📈",
+                links: [
+                    {
+                        title: "Explorador da Pool (Dextools)",
+                        link: "https://www.dextools.io/app/en/arbitrum/pair-explorer/0x5969efdde3cf5c0d9a88ae51e47d721096a97203?t=1762349998481",
+                        description: "Explorador da pool atual na rede Arbitrum. Mostra todas as movimentações, swaps e volume de liquidez em tempo real.",
+                        badge: "DADOS CRÍTICOS"
+                    },
+                    {
+                        title: "Painel de Preço da Pool",
+                        link: "https://painel-de-pre-o-do-b-h2ya.bolt.host/",
+                        description: "Painel que exibe o preço dentro da pool onde a Threex atua, permitindo acompanhar variações e monitorar spreads.",
+                        badge: "MONITORAMENTO"
+                    },
+                    {
+                        title: "Calculadora de Preços (Netlify)",
+                        link: "https://capable-cendol-ee6554.netlify.app/",
+                        description: "Calculadora em tempo real dos preços de tokens e liquidez, usada para análise de ticks e ranges na Uniswap V3.",
+                        badge: "ANÁLISE V3"
+                    },
+                    {
+                        title: "Oráculo de Preço BTC (TendenciaBTC)",
+                        link: "https://tendenciabtc.vercel.app/",
+                        description: "Oráculo de preço Bitcoin em tempo real que ajuda a determinar tendências e possíveis ações automáticas de compra/venda.",
+                        badge: "TENDÊNCIA"
+                    }
+                ]
+            },
+            {
+                category: "Plataformas DeFi e Estratégia Principal",
+                icon: "🔗",
+                links: [
+                    {
+                        title: "Aave Protocol",
+                        link: "https://aave.com/",
+                        description: "Plataforma DeFi usada para empréstimos e alavancagem segura. Serve como estrutura de seguro e colateral para operações da Threex.",
+                        badge: "DEFI CORE"
+                    },
+                    {
+                        title: "GMX Derivativos",
+                        link: "https://gmx.io/",
+                        description: "Plataforma de derivativos descentralizados usada para operações alavancadas com proteção contra liquidação. Parte da estrutura de seguro da Threex.",
+                        badge: "DERIVATIVOS"
+                    },
+                    {
+                        title: "Ambiente Principal Threex (Pool)",
+                        link: "https://threexdigital.bolt.host/",
+                        description: "Ambiente principal onde a Threex trabalha com a pool e executa estratégias de liquidez automatizadas.",
+                        badge: "ESTRATÉGIA"
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('links-container');
+        const searchInput = document.getElementById('search-input');
+        const noResults = document.getElementById('no-results');
+        const marketModal = document.getElementById('market-modal');
+        const marketAssistantButton = document.getElementById('market-assistant-button');
+        const marketDataGrid = document.getElementById('market-data-grid');
+
+        // Estado inicial para simulação de preços
+        let btcPrice = 350000;
+        let usdtPrice = 5.20;
+
+        // Variáveis para rastrear a última variação
+        let lastBtcPrice = btcPrice;
+        let lastUsdtPrice = usdtPrice;
+
+
+        /**
+         * Simula a busca de dados de mercado em tempo real.
+         * ESTE É UM PLACEHOLDER. EM PRODUÇÃO, SUBSTITUA PELA CHAMADA REAL À API EXTERNA.
+         */
+        function simulateMarketData() {
+            // Guarda os preços atuais antes de variar
+            lastBtcPrice = btcPrice;
+            lastUsdtPrice = usdtPrice;
+
+            // Variação aleatória
+            const btcChange = (Math.random() * 0.005 - 0.0025); // -0.25% a +0.25%
+            btcPrice = btcPrice * (1 + btcChange);
+
+            const usdtChange = (Math.random() * 0.0005 - 0.00025); // -0.025% a +0.025%
+            usdtPrice = usdtPrice * (1 + usdtChange);
+
+            // Calcula a variação percentual em relação ao último preço
+            const percentChangeBTC = ((btcPrice - lastBtcPrice) / lastBtcPrice) * 100;
+            const percentChangeUSDT = ((usdtPrice - lastUsdtPrice) / lastUsdtPrice) * 100;
+            
+            return [
+                {
+                    symbol: 'BTC/BRL',
+                    name: 'Bitcoin',
+                    price: btcPrice,
+                    change: percentChangeBTC.toFixed(2),
+                    isUp: percentChangeBTC > 0
+                },
+                {
+                    symbol: 'USDT/BRL',
+                    name: 'Tether (Dólar)',
+                    price: usdtPrice,
+                    change: percentChangeUSDT.toFixed(3),
+                    isUp: percentChangeUSDT > 0
+                }
+            ];
+        }
+
+        /**
+         * Atualiza o painel de mercado (modal) com os novos dados.
+         */
+        function updateMarketData() {
+            const data = simulateMarketData();
+            let gridHtml = '';
+
+            const formatter = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 5
+            });
+
+            data.forEach(item => {
+                const priceFormatted = formatter.format(item.price);
+                const changeClass = item.change > 0 ? 'price-up' : (item.change < 0 ? 'price-down' : 'price-stable');
+                const changeIcon = item.change > 0 ? '▲' : (item.change < 0 ? '▼' : '▬');
+                const sign = item.change > 0 ? '+' : '';
+
+                gridHtml += `
+                    <div class="flex justify-between items-center p-4 bg-gray-900/50 rounded-lg border border-gray-800/80 hover:border-yellow-500/50 transition duration-300">
+                        <!-- Símbolo e Nome -->
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xl font-bold text-yellow-500">${item.symbol.split('/')[0]}</span>
+                            <span class="text-gray-400 text-sm hidden sm:inline">${item.name}</span>
+                        </div>
+                        
+                        <!-- Preço e Variação -->
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-extrabold text-white">${priceFormatted}</span>
+                            <span class="text-sm font-semibold ${changeClass} mt-0.5">
+                                ${changeIcon} ${sign}${item.change}%
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            marketDataGrid.innerHTML = gridHtml;
+        }
+
+        // Funções para controlar a modal
+        function openModal() {
+            marketModal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Evita rolagem do fundo
+        }
+
+        function closeModal() {
+            marketModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restaura rolagem
+        }
+        
+        // Função para criar o HTML de um link (mantida)
+        function createLinkCard(data) {
+            return `
+                <a href="${data.link}" target="_blank" rel="noopener noreferrer" class="link-card flex flex-col p-6 rounded-xl group">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="text-xl font-semibold text-white group-hover:text-yellow-400 transition duration-300">
+                            ${data.title}
+                        </h3>
+                        <span class="text-xs font-medium text-gray-900 bg-yellow-400 py-1 px-3 rounded-full uppercase tracking-wider whitespace-nowrap ml-4">
+                            ${data.badge}
+                        </span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm flex-grow">
+                        ${data.description}
+                    </p>
+                    <div class="mt-auto pt-2 border-t border-gray-700/50">
+                        <span class="text-yellow-500 font-medium text-xs truncate block opacity-75">
+                            ${data.link}
+                        </span>
+                    </div>
+                </a>
+            `;
+        }
+
+        // Função para renderizar todas as categorias e links (ou links filtrados) (mantida)
+        function renderLinks(linksToRender = rawLinks) {
+            container.innerHTML = ''; // Limpa tudo
+            let totalLinksRendered = 0;
+
+            linksToRender.forEach(categoryData => {
+                // Se a categoria tem links, renderize-a
+                if (categoryData.links.length > 0) {
+                    totalLinksRendered += categoryData.links.length;
+
+                    // Título da Categoria com ícone e novo estilo
+                    const categoryTitleHtml = `
+                        <div class="category-header mb-8 mt-12">
+                            <h2 class="text-3xl font-bold text-white flex items-center">
+                                <span class="icon text-3xl">${categoryData.icon}</span> ${categoryData.category}
+                            </h2>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', categoryTitleHtml);
+
+                    // Grid de Links
+                    const linksGrid = document.createElement('div');
+                    linksGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8'; /* Aumentando o gap */
+
+                    categoryData.links.forEach(link => {
+                        linksGrid.insertAdjacentHTML('beforeend', createLinkCard(link));
+                    });
+                    
+                    container.appendChild(linksGrid);
+                }
+            });
+
+            // Exibir ou ocultar a mensagem de "Sem Resultados"
+            if (totalLinksRendered === 0 && searchInput.value.trim() !== '') {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+
+        // Função de busca (mantida)
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query === '') {
+                renderLinks(rawLinks);
+                return;
+            }
+
+            const filteredLinks = rawLinks.map(category => {
+                const matchedLinks = category.links.filter(link =>
+                    link.title.toLowerCase().includes(query) ||
+                    link.description.toLowerCase().includes(query) ||
+                    link.badge.toLowerCase().includes(query)
+                );
+                return {
+                    ...category,
+                    links: matchedLinks
+                };
+            }).filter(category => category.links.length > 0); // Remove categorias vazias
+
+            renderLinks(filteredLinks);
+        }
+
+        // Inicia a renderização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Renderiza todos os links
+            renderLinks(rawLinks); 
+
+            // Configura a Modal de Mercado
+            updateMarketData(); // Chama imediatamente
+            // Atualiza a cada 5 segundos
+            setInterval(updateMarketData, 5000);
+
+            // Adiciona listener para o botão flutuante
+            marketAssistantButton.addEventListener('click', openModal);
+
+            // Adiciona listener para fechar a modal clicando fora
+            window.addEventListener('click', (event) => {
+                if (event.target == marketModal) {
+                    closeModal();
+                }
+            });
+
+            // Adiciona listener para a busca
+            searchInput.addEventListener('keyup', handleSearch);
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
